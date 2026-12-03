@@ -1,0 +1,3 @@
+model,best_validation_accuracy,best_epoch
+baseline,0.4777777777777778,1
+improved,0.8666666666666667,15

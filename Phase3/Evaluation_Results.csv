@@ -1,0 +1,13 @@
+metric,class,value
+test_loss,overall,0.5712732487254673
+test_accuracy,overall,0.7444444444444445
+correct_predictions,overall,67
+incorrect_predictions,overall,23
+precision,paper,0.6666666666666666
+recall,paper,0.5333333333333333
+precision,rock,0.7692307692307693
+recall,rock,1.0
+precision,scissors,0.7777777777777778
+recall,scissors,0.7
+f1_score,macro avg,0.7329999717490182
+f1_score,weighted avg,0.7329999717490183

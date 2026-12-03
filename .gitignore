@@ -23,6 +23,7 @@ graphify-out/
 # Local or large dataset files
 dataset/raw/
 dataset/images/
+phase3_runtime_data/
 
 # Operating system and editor files
 .DS_Store
