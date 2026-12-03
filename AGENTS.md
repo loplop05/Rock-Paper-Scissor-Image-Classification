@@ -25,10 +25,11 @@
 - Planned split: 420 training, 90 validation, and 90 testing images.
 - Input: 64 x 64 RGB images.
 - Preprocessing: resizing and normalization to [0, 1].
-- Model: simple CNN built from scratch with TensorFlow/Keras.
+- Model: simple CNN built from scratch with PyTorch.
 - Execution environment: Google Colab.
 - Random seed: 42.
 - Training metric: accuracy.
+- Framework: PyTorch.
 - Hyperparameter tuning may compare optimizers, learning rates, batch sizes, epochs, and loss choices, but exact values and results must be recorded only after execution.
 - Do not introduce pretrained models or transfer learning without explicit approval.
 

@@ -25,7 +25,7 @@ Build a simple CNN from scratch that classifies one hand gesture image as Rock, 
 | Image format | 64 x 64 RGB |
 | Preprocessing | Resize and normalize pixel values to [0, 1] |
 | Model | Simple CNN built from scratch |
-| Framework | TensorFlow and Keras |
+| Framework | PyTorch |
 | Environment | Google Colab |
 | Random seed | 42 |
 
@@ -45,7 +45,7 @@ dataset/
   README.md
 results/
   loss_curves.png
-  rps_baseline.keras
+  rps_baseline.pt
 ```
 
 Only files that exist and have verified contents should be marked complete. The dataset itself will not be committed until its license permits redistribution and the user approves it.
