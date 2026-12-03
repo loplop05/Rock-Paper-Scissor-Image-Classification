@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Local tooling and temporary files
+tmp/
+graphify-out/
+*.log
+
+# Local or large dataset files
+dataset/raw/
+dataset/images/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
