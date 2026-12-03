@@ -6,6 +6,8 @@ Laurence Moroney's **Rock Paper Scissors Dataset**, available through the offici
 
 - Dataset catalog: https://www.tensorflow.org/datasets/catalog/rock_paper_scissors
 - Creator's dataset page: https://laurencemoroney.com/datasets.html
+- Official training archive: https://storage.googleapis.com/download.tensorflow.org/data/rps.zip
+- Official test archive: https://storage.googleapis.com/download.tensorflow.org/data/rps-test-set.zip
 - Dataset citation: Laurence Moroney, *Rock, Paper, Scissors Dataset*, 2019.
 
 The TensorFlow Datasets catalog currently documents:
