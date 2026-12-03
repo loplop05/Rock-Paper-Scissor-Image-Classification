@@ -52,7 +52,15 @@ Only files that exist and have verified contents should be marked complete. The 
 
 ## Dataset note
 
-The Phase 1 proposal names Laurence Moroney's Rock Paper Scissors Dataset, available through TensorFlow Datasets, and records CC BY 2.0. This source and license still need to be verified and approved before implementation.
+The proposed source is Laurence Moroney's Rock Paper Scissors Dataset. The official TensorFlow Datasets catalog documents 2,520 training examples and 372 test examples, with 300 x 300 RGB images and three labels. The creator's dataset page states that the images are licensed under CC BY 2.0. These sources were checked on 2026-12-03.
+
+The project will use a documented 600-image subset: 200 images per class, split into 420 training, 90 validation, and 90 test images. The subset-selection and leakage-check procedure still needs to be implemented and verified in the notebook.
+
+Sources:
+
+- TensorFlow Datasets catalog: https://www.tensorflow.org/datasets/catalog/rock_paper_scissors
+- Laurence Moroney dataset page: https://laurencemoroney.com/datasets.html
+- Creative Commons Attribution 2.0: https://creativecommons.org/licenses/by/2.0/
 
 ## Google Colab workflow
 
