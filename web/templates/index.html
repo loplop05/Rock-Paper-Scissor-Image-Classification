@@ -11,11 +11,13 @@
 <body>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="RPS Vision Lab home">
-      <span class="brand-mark" aria-hidden="true">RPS</span>
+      <span class="brand-mark">RPS / 0135326</span>
       <span>RPS Vision Lab</span>
     </a>
     <nav aria-label="Primary navigation">
       <a href="#project">Project</a>
+      <a href="#samples">Samples</a>
+      <a href="#method">Method</a>
       <a href="#results">Results</a>
       <a href="#demo">Try it</a>
       <a href="/report" target="_blank" rel="noreferrer">Report</a>
@@ -24,12 +26,12 @@
 
   <main id="top">
     <section class="hero section-shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Computer Vision · Phase 3</p>
-        <h1 id="hero-title">Can a small CNN read your hand gesture?</h1>
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Computer Vision / Phase 3</p>
+        <h1 id="hero-title">A small CNN, tested in public.</h1>
         <p class="hero-text">
-          An explainable Rock-Paper-Scissors classifier built from scratch in PyTorch,
-          evaluated on an untouched test set, and ready for a live image try-out.
+          Rock-Paper-Scissors image classification built from scratch in PyTorch.
+          The model sees a 64 x 64 RGB image and returns a class probability, not a guess hidden behind a black box.
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="#demo">Try the classifier</a>
@@ -37,56 +39,131 @@
         </div>
         <p class="model-note">
           <span class="status-dot" aria-hidden="true"></span>
-          {{ checkpoint.model_name|capitalize }} PyTorch model · {{ "%.2f"|format(metrics.test_accuracy * 100) }}% test accuracy
+          {{ checkpoint.model_name|capitalize }} PyTorch model / {{ "%.2f"|format(metrics.test_accuracy * 100) }}% unseen test accuracy
         </p>
+        <div class="student-card" aria-label="Student information">
+          <span>STUDENT</span>
+          <strong>Ammar Yaser Alharoun</strong>
+          <span>ID / 202312355</span>
+        </div>
       </div>
-      <aside class="hero-card" aria-label="Project snapshot">
-        <div class="gesture-orbit" aria-hidden="true">
-          <span class="gesture gesture-paper">✋</span>
-          <span class="gesture gesture-rock">✊</span>
-          <span class="gesture gesture-scissors">✌</span>
+      <aside class="hero-card reveal" aria-label="Project snapshot">
+        <div class="signal-line"><span>LIVE SYSTEM</span><span>MODEL READY</span></div>
+        <div class="gesture-orbit" aria-label="Rock Paper Scissors sample images">
+          <figure class="gesture gesture-paper"><img src="{{ url_for('static', filename='samples/paper.png') }}" alt="Paper hand gesture" width="300" height="300"><figcaption>PAPER</figcaption></figure>
+          <figure class="gesture gesture-rock"><img src="{{ url_for('static', filename='samples/rock.png') }}" alt="Rock hand gesture" width="300" height="300"><figcaption>ROCK</figcaption></figure>
+          <figure class="gesture gesture-scissors"><img src="{{ url_for('static', filename='samples/scissors.png') }}" alt="Scissors hand gesture" width="300" height="300"><figcaption>SCISSORS</figcaption></figure>
         </div>
         <p class="card-kicker">The pipeline</p>
         <ol class="pipeline-list">
-          <li><span>01</span>Resize + tensor preprocessing</li>
-          <li><span>02</span>Train a simple CNN from scratch</li>
-          <li><span>03</span>Validate, test, and inspect errors</li>
+          <li><span>01</span>Resize + normalize to tensor</li>
+          <li><span>02</span>Convolution blocks extract features</li>
+          <li><span>03</span>Softmax ranks the three classes</li>
         </ol>
       </aside>
     </section>
 
-    <section class="stats-grid section-shell" aria-label="Project statistics">
+    <section class="stats-grid section-shell reveal" aria-label="Project statistics">
       <article class="stat-card"><span class="stat-value">600</span><span class="stat-label">labelled images</span></article>
-      <article class="stat-card"><span class="stat-value">3</span><span class="stat-label">gesture classes</span></article>
-      <article class="stat-card"><span class="stat-value">64×64</span><span class="stat-label">RGB input size</span></article>
+      <article class="stat-card"><span class="stat-value">420 / 90 / 90</span><span class="stat-label">train / validation / test</span></article>
+      <article class="stat-card"><span class="stat-value">64 x 64</span><span class="stat-label">RGB input size</span></article>
       <article class="stat-card stat-card-accent"><span class="stat-value">74.44%</span><span class="stat-label">unseen test accuracy</span></article>
     </section>
 
     <section class="content-section section-shell" id="project" aria-labelledby="project-title">
-      <div class="section-heading">
-        <p class="eyebrow">01 · Project</p>
-        <h2 id="project-title">A compact pipeline with honest evaluation</h2>
-        <p>The model uses the approved 420 / 90 / 90 split and keeps the final test set away from model selection.</p>
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 / Project</p>
+        <h2 id="project-title">The brief, in plain language</h2>
+        <p>Teach a compact CNN to distinguish three hand gestures while keeping the split, preprocessing, and evaluation reproducible.</p>
       </div>
-      <div class="feature-grid">
-        <article class="feature-card"><span class="feature-index">A</span><h3>Dataset</h3><p>Balanced paper, rock, and scissors images from Laurence Moroney’s dataset, used under CC BY 2.0.</p></article>
-        <article class="feature-card"><span class="feature-index">B</span><h3>Model</h3><p>Two convolution blocks, ReLU, max pooling, a compact linear layer, and a three-class output.</p></article>
-        <article class="feature-card"><span class="feature-index">C</span><h3>Improvement</h3><p>Horizontal-flip augmentation and Dropout 0.30 improved validation accuracy from 47.78% to 86.67%.</p></article>
+      <div class="feature-grid reveal">
+        <article class="feature-card"><span class="feature-index">DATA</span><h3>Balanced input</h3><p>600 labelled images: 200 paper, 200 rock, and 200 scissors. The official source is the TensorFlow Rock Paper Scissors dataset.</p></article>
+        <article class="feature-card"><span class="feature-index">MODEL</span><h3>Built from scratch</h3><p>Two convolution blocks, ReLU activations, max pooling, a compact linear layer, Dropout 0.30, and three output logits.</p></article>
+        <article class="feature-card"><span class="feature-index">EVALUATION</span><h3>Held-out test</h3><p>The final score comes from 90 images kept outside training and model selection. Accuracy is 67 correct predictions out of 90.</p></article>
+      </div>
+      <div class="game-panel reveal">
+        <div>
+          <p class="panel-label">The game</p>
+          <h3>One gesture beats another.</h3>
+        </div>
+        <div class="rule-grid" aria-label="Rock Paper Scissors rules">
+          <span>ROCK <b>beats</b> SCISSORS</span>
+          <span>SCISSORS <b>beats</b> PAPER</span>
+          <span>PAPER <b>beats</b> ROCK</span>
+          <span>SAME GESTURE <b>is a draw</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-shell" id="samples" aria-labelledby="samples-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">02 / Dataset samples</p>
+        <h2 id="samples-title">Real images. Real predictions.</h2>
+        <p>These three images are copied from the official dataset subset used by the project. The labels below are produced by the saved model at page load.</p>
+      </div>
+      <div class="sample-grid reveal">
+        {% for row in sample_predictions %}
+        <article class="sample-card {{ 'sample-correct' if row.correct else 'sample-miss' }}">
+          <div class="sample-image-wrap"><img src="{{ url_for('static', filename='samples/' ~ row.expected ~ '.png') }}" alt="Dataset sample labelled {{ row.expected }}" width="300" height="300" loading="lazy"></div>
+          <div class="sample-copy">
+            <div class="sample-topline"><span class="sample-label">{{ row.expected|upper }}</span><span class="sample-outcome">{{ 'MATCH' if row.correct else 'MISS' }}</span></div>
+            <p>Model output: <strong>{{ row.predicted|capitalize }}</strong></p>
+            <span class="sample-confidence">{{ "%.1f"|format(row.confidence * 100) }}% confidence</span>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="source-note">Source: <a href="https://www.tensorflow.org/datasets/catalog/rock_paper_scissors" target="_blank" rel="noreferrer">TensorFlow Datasets / Rock Paper Scissors</a>. Dataset attribution: Laurence Moroney, CC BY 2.0.</p>
+    </section>
+
+    <section class="content-section section-shell" id="method" aria-labelledby="method-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">03 / Method</p>
+        <h2 id="method-title">How one image becomes a prediction</h2>
+        <p>The web demo uses the same preprocessing and saved checkpoint as the final project run.</p>
+      </div>
+      <div class="method-layout">
+        <div class="method-steps reveal">
+          <article class="method-step"><span>01</span><div><h3>Prepare</h3><p>Open the upload as RGB, resize it to 64 x 64, and convert pixels to a PyTorch tensor in the [0, 1] range.</p></div></article>
+          <article class="method-step"><span>02</span><div><h3>Extract</h3><p>Two convolution and pooling blocks learn edges, shapes, and gesture structure from the image.</p></div></article>
+          <article class="method-step"><span>03</span><div><h3>Rank</h3><p>The final logits pass through softmax. The largest probability becomes the displayed class.</p></div></article>
+        </div>
+        <div class="code-panel reveal">
+          <div class="code-heading"><span>INFERENCE / PYTORCH</span><span>web/app.py</span></div>
+          <pre><code>image = Image.open(uploaded_file.stream).convert("RGB")
+image_tensor = PREPROCESS(image).unsqueeze(0)
+
+with torch.no_grad():
+    probabilities = torch.softmax(
+        MODEL(image_tensor), dim=1
+    )[0]
+
+predicted_index = probabilities.argmax().item()
+predicted_class = CLASS_NAMES[predicted_index]</code></pre>
+        </div>
+      </div>
+      <div class="config-grid reveal">
+        <div><span>OPTIMIZER</span><strong>{{ checkpoint.optimizer|upper }}</strong></div>
+        <div><span>LEARNING RATE</span><strong>{{ checkpoint.learning_rate }}</strong></div>
+        <div><span>MOMENTUM</span><strong>{{ checkpoint.momentum }}</strong></div>
+        <div><span>BATCH SIZE</span><strong>{{ checkpoint.batch_size }}</strong></div>
+        <div><span>SEED</span><strong>{{ checkpoint.seed }}</strong></div>
+        <div><span>BEST EPOCH</span><strong>{{ checkpoint.best_epoch }}</strong></div>
       </div>
     </section>
 
     <section class="content-section section-shell" id="results" aria-labelledby="results-title">
-      <div class="section-heading split-heading">
-        <div><p class="eyebrow">02 · Results</p><h2 id="results-title">What the final run learned</h2></div>
+      <div class="section-heading split-heading reveal">
+        <div><p class="eyebrow">04 / Results</p><h2 id="results-title">What the final run learned</h2></div>
         <a class="text-link" href="/download">Download all deliverables</a>
       </div>
-      <div class="results-layout">
+      <div class="results-layout reveal">
         <div class="result-panel result-panel-primary">
           <p class="panel-label">Final test set</p>
-          <strong>{{ "%.4f"|format(metrics.test_loss) }}</strong>
-          <span>test loss</span>
+          <strong>{{ "%.2f"|format(metrics.test_accuracy * 100) }}%</strong>
+          <span>accuracy / {{ metrics.correct_predictions|int }} of 90 correct</span>
           <div class="mini-metrics">
-            <div><b>{{ metrics.correct_predictions|int }}</b><span>correct</span></div>
+            <div><b>{{ "%.4f"|format(metrics.test_loss) }}</b><span>test loss</span></div>
             <div><b>{{ metrics.incorrect_predictions|int }}</b><span>incorrect</span></div>
           </div>
         </div>
@@ -100,10 +177,23 @@
               {% endfor %}
             </tbody>
           </table>
-          <p class="table-note">Metrics are calculated on 90 held-out test images.</p>
+          <p class="table-note">Calculated on the 90-image held-out test set.</p>
         </div>
       </div>
-      <div class="figure-grid">
+      <div class="matrix-panel reveal">
+        <div><p class="panel-label">Confusion matrix</p><p>Rows are actual labels. Columns are predicted labels.</p></div>
+        <table>
+          <thead><tr><th scope="col">Actual / Predicted</th>{% for label in matrix_labels %}<th scope="col">{{ label|capitalize }}</th>{% endfor %}</tr></thead>
+          <tbody>{% for row in matrix %}<tr><th scope="row">{{ row["actual"]|capitalize }}</th>{% for value in row["values"] %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+        </table>
+      </div>
+      <div class="report-grid reveal">
+        <article><span>VALIDATION LIFT</span><strong>47.78% to 86.67%</strong><p>Horizontal flips plus Dropout 0.30 improved the best validation result by 38.89 percentage points.</p></article>
+        <article><span>ERROR PATTERN</span><strong>Paper is hardest</strong><p>Paper recall is 53.33%. The most frequent error directions are tied: paper to rock and scissors to paper, eight images each.</p></article>
+        <article><span>MACRO F1</span><strong>{{ "%.2f"|format(metrics.macro_f1 * 100) }}%</strong><p>Accuracy is not the only view. Per-class precision, recall, and the confusion matrix expose where the model struggles.</p></article>
+      </div>
+      <div class="limitation-panel reveal"><span class="panel-label">Limitations from the report</span><p>The selected subset contains synthetic hands on plain backgrounds. Real photographs with different lighting, backgrounds, camera angles, and finger detail may behave differently. The report does not claim real-world generalization.</p></div>
+      <div class="figure-grid reveal">
         <figure class="figure-card figure-wide"><img src="{{ url_for('assets', filename='figures/training_validation_curves.png') }}" alt="Training and validation loss and accuracy curves" width="1200" height="600" loading="lazy"><figcaption>Training and validation curves</figcaption></figure>
         <figure class="figure-card"><img src="{{ url_for('assets', filename='figures/confusion_matrix.png') }}" alt="Confusion matrix for paper, rock, and scissors" width="600" height="500" loading="lazy"><figcaption>Final confusion matrix</figcaption></figure>
         <figure class="figure-card"><img src="{{ url_for('assets', filename='figures/validation_comparison.png') }}" alt="Bar chart comparing baseline and improved validation accuracy" width="600" height="400" loading="lazy"><figcaption>Baseline vs improved validation</figcaption></figure>
@@ -111,17 +201,17 @@
     </section>
 
     <section class="content-section section-shell demo-section" id="demo" aria-labelledby="demo-title">
-      <div class="section-heading">
-        <p class="eyebrow">03 · Live demo</p>
+      <div class="section-heading reveal">
+        <p class="eyebrow">05 / Live demo</p>
         <h2 id="demo-title">Upload a gesture and test the model</h2>
-        <p>Use a new image for the most meaningful demo. The same 64×64 RGB preprocessing is applied before inference.</p>
+        <p>Use a new image for the most meaningful demo. The same 64 x 64 RGB preprocessing is applied before inference.</p>
       </div>
-      <form id="predictionForm" class="demo-card" enctype="multipart/form-data">
+      <form id="predictionForm" class="demo-card reveal" enctype="multipart/form-data">
         <div class="upload-column">
           <label class="upload-dropzone" for="imageInput">
-            <span class="upload-icon" aria-hidden="true">＋</span>
+            <span class="upload-icon">IMG</span>
             <span class="upload-title">Choose an image</span>
-            <span class="upload-hint">PNG, JPG, or JPEG · max 8 MB</span>
+            <span class="upload-hint">PNG, JPG, or JPEG / max 8 MB</span>
             <input id="imageInput" name="image" type="file" accept="image/png,image/jpeg,image/jpg" required>
           </label>
           <img id="imagePreview" class="image-preview" alt="Selected image preview" width="480" height="360" hidden>
@@ -131,8 +221,8 @@
           <div id="emptyState" class="empty-state">Your result will appear here.</div>
           <div id="resultState" hidden>
             <p class="prediction-label">Predicted class</p>
-            <h3 id="predictionClass">—</h3>
-            <p id="predictionConfidence" class="confidence">—</p>
+            <h3 id="predictionClass">-</h3>
+            <p id="predictionConfidence" class="confidence">-</p>
             <div id="probabilityList" class="probability-list" aria-label="Class probabilities"></div>
           </div>
           <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
@@ -142,8 +232,8 @@
     </section>
 
     <section class="content-section section-shell" aria-labelledby="evidence-title">
-      <div class="section-heading"><p class="eyebrow">04 · Evidence</p><h2 id="evidence-title">Everything behind the result</h2></div>
-      <div class="evidence-grid">
+      <div class="section-heading reveal"><p class="eyebrow">06 / Evidence</p><h2 id="evidence-title">Everything behind the result</h2></div>
+      <div class="evidence-grid reveal">
         <a class="evidence-card" href="/report" target="_blank" rel="noreferrer"><span>PDF</span><h3>Final report</h3><p>Six-page report with methodology, evaluation, and limitations.</p></a>
         <a class="evidence-card" href="/notebook"><span>IPYNB</span><h3>Final notebook</h3><p>Executable Google Colab pipeline from download to inference.</p></a>
         <a class="evidence-card" href="/download"><span>ZIP</span><h3>Project package</h3><p>Model, CSV results, figures, analysis, and checklist.</p></a>
@@ -152,8 +242,8 @@
   </main>
 
   <footer class="site-footer section-shell">
-    <span>RPS Vision Lab · Al-Zaytoonah University of Jordan</span>
-    <span>Built with PyTorch · seed 42</span>
+    <span>Ammar Yaser Alharoun / ID 202312355</span>
+    <span>RPS Vision Lab / PyTorch / seed 42 / <a href="https://www.tensorflow.org/datasets/catalog/rock_paper_scissors" target="_blank" rel="noreferrer">dataset source</a></span>
   </footer>
 </body>
 </html>

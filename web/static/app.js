@@ -9,6 +9,19 @@ const probabilityList = document.querySelector("#probabilityList");
 const statusMessage = document.querySelector("#statusMessage");
 let previewUrl = null;
 
+const revealItems = document.querySelectorAll(".reveal");
+if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
+  document.body.classList.add("motion-ready");
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  revealItems.forEach((item) => revealObserver.observe(item));
+}
+
 function showStatus(message) {
   statusMessage.textContent = message;
 }

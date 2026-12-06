@@ -19,6 +19,7 @@ ZIP_PATH = ROOT / "RPS_Phase3_Complete.zip"
 CLASS_NAMES = ["paper", "rock", "scissors"]
 IMAGE_SIZE = (64, 64)
 MAX_UPLOAD_BYTES = 8 * 1024 * 1024
+SAMPLE_DIR = ROOT / "web" / "static" / "samples"
 
 
 def build_model(dropout_rate: float) -> nn.Sequential:
@@ -54,6 +55,8 @@ def load_results() -> tuple[dict, list[dict], list[str]]:
         for row in csv.DictReader(file):
             if row["class"] == "overall":
                 metrics[row["metric"]] = float(row["value"])
+            elif row["class"] == "macro avg" and row["metric"] == "f1_score":
+                metrics["macro_f1"] = float(row["value"])
             elif row["metric"] in {"precision", "recall"}:
                 class_name = row["class"]
                 per_class.setdefault(class_name, {"class": class_name})[row["metric"]] = float(row["value"])
@@ -75,6 +78,28 @@ PREPROCESS = transforms.Compose([
     transforms.ToTensor(),
 ])
 
+
+def load_sample_predictions() -> list[dict]:
+    predictions = []
+    for expected in CLASS_NAMES:
+        image_path = SAMPLE_DIR / f"{expected}.png"
+        if not image_path.exists():
+            continue
+        image = Image.open(image_path).convert("RGB")
+        with torch.no_grad():
+            probabilities = torch.softmax(MODEL(PREPROCESS(image).unsqueeze(0)), dim=1)[0]
+        predicted_index = int(probabilities.argmax())
+        predictions.append({
+            "expected": expected,
+            "predicted": CLASS_NAMES[predicted_index],
+            "confidence": round(float(probabilities[predicted_index]), 4),
+            "correct": CLASS_NAMES[predicted_index] == expected,
+        })
+    return predictions
+
+
+SAMPLE_PREDICTIONS = load_sample_predictions()
+
 app = Flask(__name__, template_folder="templates", static_folder="static")
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES
 
@@ -88,6 +113,7 @@ def home():
         matrix_labels=MATRIX_LABELS,
         matrix=MATRIX,
         checkpoint=CHECKPOINT,
+        sample_predictions=SAMPLE_PREDICTIONS,
     )
 
 
