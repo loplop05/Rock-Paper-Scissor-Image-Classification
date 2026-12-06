@@ -1,0 +1,153 @@
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+import torch
+import torch.nn as nn
+from flask import Flask, jsonify, render_template, request, send_file, send_from_directory
+from PIL import Image, UnidentifiedImageError
+from torchvision import transforms
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PHASE3_DIR = ROOT / "Phase3"
+MODEL_PATH = PHASE3_DIR / "RPS_Final_Model.pt"
+REPORT_PATH = ROOT / "docs" / "RPS_Final_Report_Ammar.pdf"
+NOTEBOOK_PATH = PHASE3_DIR / "RPS_Phase3_Final_Colab.ipynb"
+ZIP_PATH = ROOT / "RPS_Phase3_Complete.zip"
+CLASS_NAMES = ["paper", "rock", "scissors"]
+IMAGE_SIZE = (64, 64)
+MAX_UPLOAD_BYTES = 8 * 1024 * 1024
+
+
+def build_model(dropout_rate: float) -> nn.Sequential:
+    layers = [
+        nn.Conv2d(3, 16, kernel_size=3, padding=1),
+        nn.ReLU(),
+        nn.MaxPool2d(kernel_size=2),
+        nn.Conv2d(16, 32, kernel_size=3, padding=1),
+        nn.ReLU(),
+        nn.MaxPool2d(kernel_size=2),
+        nn.Flatten(),
+        nn.Linear(32 * 16 * 16, 32),
+        nn.ReLU(),
+    ]
+    if dropout_rate > 0:
+        layers.append(nn.Dropout(dropout_rate))
+    layers.append(nn.Linear(32, len(CLASS_NAMES)))
+    return nn.Sequential(*layers)
+
+
+def load_model() -> tuple[nn.Module, dict]:
+    checkpoint = torch.load(MODEL_PATH, map_location="cpu", weights_only=False)
+    model = build_model(float(checkpoint.get("dropout_rate", 0.0)))
+    model.load_state_dict(checkpoint["model_state_dict"])
+    model.eval()
+    return model, checkpoint
+
+
+def load_results() -> tuple[dict, list[dict], list[str]]:
+    metrics = {}
+    per_class = {}
+    with (PHASE3_DIR / "Evaluation_Results.csv").open(encoding="utf-8") as file:
+        for row in csv.DictReader(file):
+            if row["class"] == "overall":
+                metrics[row["metric"]] = float(row["value"])
+            elif row["metric"] in {"precision", "recall"}:
+                class_name = row["class"]
+                per_class.setdefault(class_name, {"class": class_name})[row["metric"]] = float(row["value"])
+
+    with (PHASE3_DIR / "Confusion_Matrix.csv").open(encoding="utf-8") as file:
+        rows = list(csv.reader(file))
+    matrix_labels = rows[0][1:]
+    matrix = [
+        {"actual": row[0], "values": [int(value) for value in row[1:]]}
+        for row in rows[1:]
+    ]
+    return metrics, list(per_class.values()), matrix_labels, matrix
+
+
+MODEL, CHECKPOINT = load_model()
+METRICS, PER_CLASS, MATRIX_LABELS, MATRIX = load_results()
+PREPROCESS = transforms.Compose([
+    transforms.Resize(IMAGE_SIZE),
+    transforms.ToTensor(),
+])
+
+app = Flask(__name__, template_folder="templates", static_folder="static")
+app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES
+
+
+@app.get("/")
+def home():
+    return render_template(
+        "index.html",
+        metrics=METRICS,
+        per_class=PER_CLASS,
+        matrix_labels=MATRIX_LABELS,
+        matrix=MATRIX,
+        checkpoint=CHECKPOINT,
+    )
+
+
+@app.get("/api/health")
+def health():
+    return jsonify({"status": "ok", "model": CHECKPOINT["model_name"], "classes": CLASS_NAMES})
+
+
+@app.post("/predict")
+def predict():
+    uploaded_file = request.files.get("image")
+    if uploaded_file is None or uploaded_file.filename == "":
+        return jsonify({"error": "Please choose an image first."}), 400
+    if not (uploaded_file.mimetype or "").startswith("image/"):
+        return jsonify({"error": "Only image files are supported."}), 415
+
+    try:
+        image = Image.open(uploaded_file.stream).convert("RGB")
+    except UnidentifiedImageError:
+        return jsonify({"error": "The uploaded file is not a valid image."}), 400
+
+    image_tensor = PREPROCESS(image).unsqueeze(0)
+    with torch.no_grad():
+        probabilities = torch.softmax(MODEL(image_tensor), dim=1)[0]
+    confidence, predicted_index = probabilities.max(dim=0)
+
+    return jsonify({
+        "class": CLASS_NAMES[predicted_index.item()],
+        "confidence": round(confidence.item(), 4),
+        "probabilities": {
+            name: round(probabilities[index].item(), 4)
+            for index, name in enumerate(CLASS_NAMES)
+        },
+    })
+
+
+@app.get("/assets/<path:filename>")
+def assets(filename: str):
+    return send_from_directory(PHASE3_DIR, filename)
+
+
+@app.get("/report")
+def report():
+    return send_file(REPORT_PATH, as_attachment=False)
+
+
+@app.get("/notebook")
+def notebook():
+    return send_file(NOTEBOOK_PATH, as_attachment=True)
+
+
+@app.get("/download")
+def download():
+    return send_file(ZIP_PATH, as_attachment=True)
+
+
+@app.errorhandler(413)
+def upload_too_large(_error):
+    return jsonify({"error": "The image must be smaller than 8 MB."}), 413
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5000, debug=False)
