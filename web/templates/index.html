@@ -12,63 +12,50 @@
   <a class="skip-link" href="#hero-title">Skip to main content</a>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="RPS Vision Lab home">
-      <span class="brand-mark">RPS / 0135326</span>
-      <span>RPS Vision Lab</span>
+      <span class="brand-mark" aria-hidden="true">R<span>•</span>P<span>•</span>S</span>
+      <span>Vision Lab</span>
     </a>
     <nav aria-label="Primary navigation">
-      <a href="#project">Project</a>
       <a href="#samples">Samples</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
       <a href="#demo">Try it</a>
-      <a href="/report" target="_blank" rel="noreferrer">Report</a>
+      <a class="nav-report" href="/report" target="_blank" rel="noreferrer">View report</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero section-shell" aria-labelledby="hero-title">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">Computer Vision / Phase 3</p>
-        <h1 id="hero-title" tabindex="-1">A small CNN, tested in public.</h1>
-        <p class="hero-text">
-          Rock-Paper-Scissors image classification built from scratch in PyTorch.
-          The model sees a 64 x 64 RGB image and returns a class probability, not a guess hidden behind a black box.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#demo">Try the classifier</a>
-          <a class="button button-secondary" href="/report" target="_blank" rel="noreferrer">Read the report</a>
-        </div>
-        <p class="model-note">
-          <span class="status-dot" aria-hidden="true"></span>
-          {{ checkpoint.model_name|capitalize }} PyTorch model / {{ "%.2f"|format(metrics.test_accuracy * 100) }}% unseen test accuracy
-        </p>
-        <div class="student-card" aria-label="Student information">
-          <span>STUDENT</span>
-          <strong>Ammar Yaser Alharoun</strong>
-          <span>ID / 202312355</span>
+      <svg class="hero-rail hero-rail-left" viewBox="0 0 320 600" fill="none" aria-hidden="true"><path d="M0 55H55L184 180L249 288V446L320 575" stroke="currentColor" stroke-width="2"/><path d="M0 55H55L184 180L249 288V446L320 575" stroke="currentColor" stroke-width="9" opacity=".08"/></svg>
+      <svg class="hero-rail hero-rail-right" viewBox="0 0 320 600" fill="none" aria-hidden="true"><path d="M320 55H265L136 180L71 288V446L0 575" stroke="currentColor" stroke-width="2"/><path d="M320 55H265L136 180L71 288V446L0 575" stroke="currentColor" stroke-width="9" opacity=".08"/></svg>
+      <div class="hero-top reveal">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Computer Vision / PyTorch CNN</p>
+        <h1 id="hero-title" tabindex="-1">Every gesture,<br><span>decoded.</span></h1>
+        <div class="hero-intro">
+          <p class="hero-text">Rock, paper, or scissors? Explore a CNN trained from scratch, see the real results, and test a gesture image yourself.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#demo">Try the classifier <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#results">Explore the results</a>
+          </div>
+          <p class="model-note">By Ammar Yaser Alharoun <span aria-hidden="true">/</span> ID 202312355</p>
         </div>
       </div>
-      <aside class="hero-card reveal" aria-label="Project snapshot">
-        <div class="signal-line"><span>3 CLASSES</span><span>64 x 64 RGB</span></div>
-        <div class="gesture-orbit" aria-label="Rock Paper Scissors sample images">
-          <figure class="gesture gesture-paper"><img src="{{ url_for('static', filename='samples/paper.png') }}" alt="Paper hand gesture" width="300" height="300"><figcaption>PAPER</figcaption></figure>
-          <figure class="gesture gesture-rock"><img src="{{ url_for('static', filename='samples/rock.png') }}" alt="Rock hand gesture" width="300" height="300"><figcaption>ROCK</figcaption></figure>
-          <figure class="gesture gesture-scissors"><img src="{{ url_for('static', filename='samples/scissors.png') }}" alt="Scissors hand gesture" width="300" height="300"><figcaption>SCISSORS</figcaption></figure>
-        </div>
-        <p class="card-kicker">The pipeline</p>
-        <ol class="pipeline-list">
-          <li><span>01</span>Resize + normalize to tensor</li>
-          <li><span>02</span>Convolution blocks extract features</li>
-          <li><span>03</span>Softmax ranks the three classes</li>
-        </ol>
-      </aside>
+      <div class="hero-showcase reveal">
+        <div class="showcase-heading"><span><span class="status-dot" aria-hidden="true"></span> MODEL PREVIEW</span><span>03 GESTURES / 01 CNN</span></div>
+      <div class="gesture-orbit" aria-label="Rock Paper Scissors sample images">
+        <figure class="gesture gesture-paper"><img src="{{ url_for('static', filename='samples/paper.png') }}" alt="Paper hand gesture" width="300" height="300" fetchpriority="high"><figcaption><span>01</span> Paper</figcaption></figure>
+        <figure class="gesture gesture-rock"><img src="{{ url_for('static', filename='samples/rock.png') }}" alt="Rock hand gesture" width="300" height="300"><figcaption><span>02</span> Rock</figcaption></figure>
+        <figure class="gesture gesture-scissors"><img src="{{ url_for('static', filename='samples/scissors.png') }}" alt="Scissors hand gesture" width="300" height="300"><figcaption><span>03</span> Scissors</figcaption></figure>
+      </div>
+      <div class="hero-score"><div><span>HELD-OUT TEST ACCURACY</span><strong>{{ "%.2f"|format(metrics.test_accuracy * 100) }}%</strong></div><p>{{ metrics.correct_predictions|int }} correct predictions<br>out of 90 unseen images</p><a href="#results">See the evidence <span aria-hidden="true">↗</span></a></div>
+      </div>
     </section>
 
     <section class="stats-grid section-shell reveal" aria-label="Project statistics">
       <article class="stat-card"><span class="stat-value">600</span><span class="stat-label">labelled images</span></article>
       <article class="stat-card"><span class="stat-value">420 / 90 / 90</span><span class="stat-label">train / validation / test</span></article>
       <article class="stat-card"><span class="stat-value">64 x 64</span><span class="stat-label">RGB input size</span></article>
-      <article class="stat-card stat-card-accent"><span class="stat-value">74.44%</span><span class="stat-label">unseen test accuracy</span></article>
+      <article class="stat-card stat-card-accent"><span class="stat-value">3</span><span class="stat-label">gesture classes</span></article>
     </section>
 
     <section class="content-section section-shell" id="project" aria-labelledby="project-title">
@@ -105,7 +92,7 @@
         <article class="sample-card {{ 'sample-correct' if row.correct else 'sample-miss' }}">
           <div class="sample-image-wrap"><img src="{{ url_for('static', filename='samples/' ~ row.expected ~ '.png') }}" alt="Dataset sample labelled {{ row.expected }}" width="300" height="300" loading="lazy"></div>
           <div class="sample-copy">
-            <div class="sample-topline"><span class="sample-label">{{ row.expected|upper }}</span><span class="sample-outcome">{{ 'MATCH' if row.correct else 'MISS' }}</span></div>
+            <div class="sample-topline"><span class="sample-label">{{ row.expected|capitalize }}</span><span class="sample-outcome">{{ 'Correct' if row.correct else 'Incorrect' }}</span></div>
             <p>Model output: <strong>{{ row.predicted|capitalize }}</strong></p>
             <span class="sample-confidence">{{ "%.1f"|format(row.confidence * 100) }}% confidence</span>
           </div>
