@@ -13,7 +13,7 @@
 ## Source of truth
 
 - `docs/CV_0135326_Project_Requirements.pdf` is the official instructor requirement document when present.
-- `docs/Phase1_Proposal.pdf` records the approved Phase 1 project choices.
+- `Phase1/Proposal.pdf` records the approved Phase 1 project choices (relocated without changing its contents).
 - Do not invent dataset sources, licenses, metrics, training results, screenshots, or completion evidence.
 - If a required source or file is missing, report it explicitly.
 

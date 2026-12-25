@@ -1,13 +1,41 @@
-# Dataset and reproducible split
+# Approved dataset and split
 
-Laurence Moroney (2019), Rock Paper Scissors, official TensorFlow archives. The existing project records CC BY 2.0, source checked on 2026-12-03. The TensorFlow catalog was retrieved during this revision; the creator's current licence page could not be retrieved. Current independent licence reconfirmation remains pending. No new dataset images are committed. Changes: balanced subset selection, RGB conversion, resizing, normalization, training-only augmentation.
+Laurence Moroney (2019), CGI Rock Paper Scissors, via TensorFlow Datasets:
+https://www.tensorflow.org/datasets/catalog/rock_paper_scissors
 
-Source links: https://www.tensorflow.org/datasets/catalog/rock_paper_scissors, https://laurencemoroney.com/datasets.html, https://creativecommons.org/licenses/by/2.0/. Download: https://storage.googleapis.com/download.tensorflow.org/data/rps.zip and https://storage.googleapis.com/download.tensorflow.org/data/rps-test-set.zip. Catalog counts: 2,520 official train and 372 official test; 300x300 RGB source images.
+Official downloads (both returned HTTP 200 during this rebuild):
+- https://storage.googleapis.com/download.tensorflow.org/data/rps.zip
+- https://storage.googleapis.com/download.tensorflow.org/data/rps-test-set.zip
 
-600 selected images: each class has 140 training, 30 validation, 30 test. Training/validation originate in the official training archive; test originates in the official test archive, as Phase 1 specifies.
+Phase 1 records CC BY 2.0: https://creativecommons.org/licenses/by/2.0/.
+Independent licence reconfirmation remains pending: the creator page
+https://laurencemoroney.com/datasets.html returned HTTP 509. The TensorFlow
+webpage footer licence is not the dataset licence.
 
-Algorithm (seed 42): group filename stems before their final dash; reserve every official test sequence name; remove matching sequence names from training candidates (notably testscissors01/02/03); shuffle remaining group names; reserve the first entire sequence for validation, sample 140 from remaining sequences, sample 30 from validation sequence and 30 from official test. Sort inputs before seeded shuffling. Persist relative source paths, class mapping, sequences, file SHA256, decoded RGB and resized-pixel SHA256. Existing manifest must equal regenerated selection, or execution stops.
+The unchanged split_manifest.csv selects exactly 600 images, balanced at
+140 train / 30 validation / 30 test per class. Notebook val corresponds to
+manifest validation. Training/validation come from the official training
+archive; test comes from the official test archive. Seed: 42. Filename
+collection groups remain isolated between splits. Labels: paper=0, rock=1,
+scissors=2. The standalone notebook embeds all selected filenames.
 
-No duplicate file, decoded RGB, or 64x64 resized RGB among the 600. Zero shared sequence IDs between any splits. Nearest cross-split 32x32 RGB MAE review found no pairs below the fixed 0.005 flag; this is a heuristic, not proof of no visual near-duplicates. Sequence IDs do not guarantee different people/assets. Only three validation sequences total; uncertainty remains. Labels are inherited from official class folders and mapped paper=0, rock=1, scissors=2. Training contact sheet reviewed for representative label plausibility, not every image relabelled.
+audit.json and near_duplicate_review.json preserve historical checks,
+not newly executed test-image checks. The old metadata paths begin with
+phase3_runtime_data/; their source directory is now preserved locally at
+dataset/raw/. Metadata files are unchanged. Previous near-duplicate
+checks are heuristic and do not prove subject/asset independence.
 
-The notebook downloads and regenerates the subset from the manifest procedure. Images remain ignored; no dataset redistribution is added. Phase 2 reads test pixels only for integrity auditing, never test predictions or model selection.
+This rebuild freshly downloaded/extracted the archives, checked the 510
+training/validation file hashes against the approved manifest, checked
+their exact file/RGB-pixel uniqueness, reviewed nine representative
+training labels, and checked all split filenames, counts and sequence IDs.
+Test contents were extracted/copied only: no test image decoding, display,
+DataLoader, predictions or metrics. Historical test evaluation exists in
+the backup branch; the set cannot be called historically unseen.
+
+Local train/, val/, test/ and raw/ files are ignored by Git. The original
+source data and one final baseline checkpoint are preserved in raw/.
+The notebook automatically downloads the official archives and rebuilds
+exactly the same split on a fresh Colab session, without uploads or this
+repository's metadata files. Saved outputs were verified locally on CPU;
+Google Colab execution remains unverified.

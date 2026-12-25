@@ -1,31 +1,13 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyd
-.Python
-.venv/
-venv/
-env/
+# Dataset images are reconstructed by the standalone notebook.
+dataset/raw/
+dataset/train/
+dataset/val/
+dataset/test/
 
-# Jupyter
+# Generated runtime files are not additional submission deliverables.
+*.pt
 .ipynb_checkpoints/
-
-# Secrets and local configuration
+__pycache__/
+tmp/
 .env
 .env.*
-!.env.example
-
-# Local tooling and temporary files
-tmp/
-graphify-out/
-*.log
-
-# Local or large dataset files
-dataset/raw/
-dataset/images/
-phase3_runtime_data/
-
-# Operating system and editor files
-.DS_Store
-Thumbs.db
-.vscode/
