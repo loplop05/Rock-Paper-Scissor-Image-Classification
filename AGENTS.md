@@ -76,6 +76,7 @@ Do not implement Phase 3 until the user explicitly authorizes it. It will requir
 
 ## Git workflow
 
+- Do not create any branch without the user's explicit permission.
 - Remote: `https://github.com/loplop05/Rock-Paper-Scissor-Image-Classification.git`
 - Default branch: `main`.
 - Review `git status` before and after changes.
