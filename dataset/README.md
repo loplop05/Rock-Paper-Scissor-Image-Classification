@@ -1,59 +1,13 @@
-# Dataset Documentation
+# Dataset and reproducible split
 
-## Proposed source
+Laurence Moroney (2019), Rock Paper Scissors, official TensorFlow archives. The existing project records CC BY 2.0, source checked on 2026-12-03. The TensorFlow catalog was retrieved during this revision; the creator's current licence page could not be retrieved. Current independent licence reconfirmation remains pending. No new dataset images are committed. Changes: balanced subset selection, RGB conversion, resizing, normalization, training-only augmentation.
 
-Laurence Moroney's **Rock Paper Scissors Dataset**, available through the official TensorFlow Datasets catalog:
+Source links: https://www.tensorflow.org/datasets/catalog/rock_paper_scissors, https://laurencemoroney.com/datasets.html, https://creativecommons.org/licenses/by/2.0/. Download: https://storage.googleapis.com/download.tensorflow.org/data/rps.zip and https://storage.googleapis.com/download.tensorflow.org/data/rps-test-set.zip. Catalog counts: 2,520 official train and 372 official test; 300x300 RGB source images.
 
-- Dataset catalog: https://www.tensorflow.org/datasets/catalog/rock_paper_scissors
-- Creator's dataset page: https://laurencemoroney.com/datasets.html
-- Official training archive: https://storage.googleapis.com/download.tensorflow.org/data/rps.zip
-- Official test archive: https://storage.googleapis.com/download.tensorflow.org/data/rps-test-set.zip
-- Dataset citation: Laurence Moroney, *Rock, Paper, Scissors Dataset*, 2019.
+600 selected images: each class has 140 training, 30 validation, 30 test. Training/validation originate in the official training archive; test originates in the official test archive, as Phase 1 specifies.
 
-The TensorFlow Datasets catalog currently documents:
+Algorithm (seed 42): group filename stems before their final dash; reserve every official test sequence name; remove matching sequence names from training candidates (notably testscissors01/02/03); shuffle remaining group names; reserve the first entire sequence for validation, sample 140 from remaining sequences, sample 30 from validation sequence and 30 from official test. Sort inputs before seeded shuffling. Persist relative source paths, class mapping, sequences, file SHA256, decoded RGB and resized-pixel SHA256. Existing manifest must equal regenerated selection, or execution stops.
 
-- 2,520 examples in the `train` split.
-- 372 examples in the `test` split.
-- Three labels: Rock, Paper, and Scissors.
-- 300 x 300 RGB images stored as uint8 values.
+No duplicate file, decoded RGB, or 64x64 resized RGB among the 600. Zero shared sequence IDs between any splits. Nearest cross-split 32x32 RGB MAE review found no pairs below the fixed 0.005 flag; this is a heuristic, not proof of no visual near-duplicates. Sequence IDs do not guarantee different people/assets. Only three validation sequences total; uncertainty remains. Labels are inherited from official class folders and mapped paper=0, rock=1, scissors=2. Training contact sheet reviewed for representative label plausibility, not every image relabelled.
 
-The creator's page describes the images as CGI-generated hand gestures on plain white backgrounds and states that the dataset is licensed under **Creative Commons Attribution 2.0 (CC BY 2.0)**.
-
-## Required attribution
-
-When using or redistributing the dataset, credit Laurence Moroney, link to the dataset source and the CC BY 2.0 license, and state any changes made. The license permits sharing and adaptation subject to its attribution and notice requirements.
-
-Suggested attribution:
-
-> Rock Paper Scissors Dataset by Laurence Moroney (2019), used under Creative Commons Attribution 2.0.
-
-## Project subset and split
-
-This project plans to use a balanced subset of **600 labelled images**:
-
-| Class | Train | Validation | Test | Total |
-| --- | ---: | ---: | ---: | ---: |
-| Rock | 140 | 30 | 30 | 200 |
-| Paper | 140 | 30 | 30 | 200 |
-| Scissors | 140 | 30 | 30 | 200 |
-| **Total** | **420** | **90** | **90** | **600** |
-
-The split is based on the approved Phase 1 proposal. The notebook must implement and record the exact deterministic selection procedure before any model training. The test images must remain unseen during training and model selection.
-
-## Current status
-
-- Source and license pages verified on 2026-12-03.
-- The 600-image subset has not yet been downloaded or selected in this repository.
-- Duplicate detection and data-leakage checks have not yet been run.
-- No dataset files are committed yet. Large local dataset files remain ignored by `.gitignore` until redistribution is approved.
-
-## Reproducibility requirements
-
-The Phase 2 notebook must record:
-
-1. The dataset version or download source.
-2. The random seed (`42`).
-3. The class counts before and after selection.
-4. The exact train/validation/test file lists or a reproducible way to regenerate them.
-5. The duplicate and leakage checks.
-6. A small visualization showing examples from each class and split.
+The notebook downloads and regenerates the subset from the manifest procedure. Images remain ignored; no dataset redistribution is added. Phase 2 reads test pixels only for integrity auditing, never test predictions or model selection.

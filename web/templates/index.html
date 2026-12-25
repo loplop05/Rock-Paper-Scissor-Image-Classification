@@ -47,7 +47,7 @@
         <figure class="gesture gesture-rock"><img src="{{ url_for('static', filename='samples/rock.png') }}" alt="Rock hand gesture" width="300" height="300"><figcaption><span>02</span> Rock</figcaption></figure>
         <figure class="gesture gesture-scissors"><img src="{{ url_for('static', filename='samples/scissors.png') }}" alt="Scissors hand gesture" width="300" height="300"><figcaption><span>03</span> Scissors</figcaption></figure>
       </div>
-      <div class="hero-score"><div><span>HELD-OUT TEST ACCURACY</span><strong>{{ "%.2f"|format(metrics.test_accuracy * 100) }}%</strong></div><p>{{ metrics.correct_predictions|int }} correct predictions<br>out of 90 unseen images</p><a href="#results">See the evidence <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-score"><div><span>REVISED TEST ACCURACY</span><strong>{{ "%.2f"|format(metrics.test_accuracy * 100) }}%</strong></div><p>{{ metrics.correct_predictions|int }} correct predictions<br>out of 90 test images</p><a href="#results">See the evidence <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
 
@@ -65,8 +65,8 @@
       </div>
       <div class="feature-grid reveal">
         <article class="feature-card"><span class="feature-index">DATA</span><h3>Balanced input</h3><p>600 labelled images: 200 paper, 200 rock, and 200 scissors. The official source is the TensorFlow Rock Paper Scissors dataset.</p></article>
-        <article class="feature-card"><span class="feature-index">MODEL</span><h3>Built from scratch</h3><p>Two convolution blocks, ReLU activations, max pooling, a compact linear layer, Dropout 0.30, and three output logits.</p></article>
-        <article class="feature-card"><span class="feature-index">EVALUATION</span><h3>Held-out test</h3><p>The final score comes from 90 images kept outside training and model selection. Accuracy is 67 correct predictions out of 90.</p></article>
+        <article class="feature-card"><span class="feature-index">MODEL</span><h3>Built from scratch</h3><p>{{ 3 if checkpoint.extra_block else 2 }} convolution blocks, ReLU, max pooling, {{ 'Batch Normalization, ' if checkpoint.batch_norm else '' }}a 32-unit linear layer, Dropout {{ checkpoint.dropout_rate }}, and three output logits.</p></article>
+        <article class="feature-card"><span class="feature-index">EVALUATION</span><h3>Test limitations</h3><p>{{ metrics.correct_predictions|int }} of 90 test images classified correctly. Earlier test results were already known during development; this is not a completely untouched benchmark.</p></article>
       </div>
       <div class="game-panel reveal">
         <div>
@@ -110,7 +110,7 @@
       <div class="method-layout">
         <div class="method-steps reveal">
           <article class="method-step"><span>01</span><div><h3>Prepare</h3><p>Open the upload as RGB, resize it to 64 x 64, and convert pixels to a PyTorch tensor in the [0, 1] range.</p></div></article>
-          <article class="method-step"><span>02</span><div><h3>Extract</h3><p>Two convolution and pooling blocks learn edges, shapes, and gesture structure from the image.</p></div></article>
+          <article class="method-step"><span>02</span><div><h3>Extract</h3><p>{{ 3 if checkpoint.extra_block else 2 }} convolution and pooling blocks learn features from the image. The saved checkpoint determines the architecture.</p></div></article>
           <article class="method-step"><span>03</span><div><h3>Rank</h3><p>The final logits pass through softmax. The largest probability becomes the displayed class.</p></div></article>
         </div>
         <div class="code-panel reveal">
@@ -130,7 +130,7 @@ predicted_class = CLASS_NAMES[predicted_index]</code></pre>
       <div class="config-grid reveal">
         <div><span>OPTIMIZER</span><strong>{{ checkpoint.optimizer|upper }}</strong></div>
         <div><span>LEARNING RATE</span><strong>{{ checkpoint.learning_rate }}</strong></div>
-        <div><span>MOMENTUM</span><strong>{{ checkpoint.momentum }}</strong></div>
+        <div><span>MODEL</span><strong>{{ checkpoint.model_name }}</strong></div>
         <div><span>BATCH SIZE</span><strong>{{ checkpoint.batch_size }}</strong></div>
         <div><span>SEED</span><strong>{{ checkpoint.seed }}</strong></div>
         <div><span>BEST EPOCH</span><strong>{{ checkpoint.best_epoch }}</strong></div>
@@ -155,10 +155,10 @@ predicted_class = CLASS_NAMES[predicted_index]</code></pre>
         <div class="result-panel table-panel">
           <p class="panel-label">Per-class metrics</p>
           <table>
-            <thead><tr><th scope="col">Class</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead>
+            <thead><tr><th scope="col">Class</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead>
             <tbody>
               {% for row in per_class %}
-              <tr><th scope="row">{{ row.class|capitalize }}</th><td>{{ "%.2f"|format(row.precision * 100) }}%</td><td>{{ "%.2f"|format(row.recall * 100) }}%</td></tr>
+              <tr><th scope="row">{{ row.class|capitalize }}</th><td>{{ "%.2f"|format(row.precision * 100) }}%</td><td>{{ "%.2f"|format(row.recall * 100) }}%</td><td>{{ "%.2f"|format(row.f1_score * 100) }}%</td></tr>
               {% endfor %}
             </tbody>
           </table>
@@ -173,11 +173,11 @@ predicted_class = CLASS_NAMES[predicted_index]</code></pre>
         </table>
       </div>
       <div class="report-grid reveal">
-        <article><span>VALIDATION LIFT</span><strong>47.78% to 86.67%</strong><p>Horizontal flips plus Dropout 0.30 improved the best validation result by 38.89 percentage points.</p></article>
-        <article><span>ERROR PATTERN</span><strong>Paper is hardest</strong><p>Paper recall is 53.33%. The most frequent error directions are tied: paper to rock and scissors to paper, eight images each.</p></article>
+        <article><span>SAME-SPLIT VALIDATION</span><strong>{{ "%.2f"|format(baseline.validation.accuracy * 100) }}% to {{ "%.2f"|format(selection.validation.accuracy * 100) }}%</strong><p>Selected by validation macro F1. The 33.33% chance level is exceeded, but per-class reliability is still inadequate.</p></article>
+        <article><span>ERROR PATTERN</span><strong>Class failure remains</strong><p>{% if mistakes %}Most frequent error: {{ mistakes[0][0] }} to {{ mistakes[0][1] }}, {{ mistakes[0][2] }} images.{% else %}No incorrect test predictions.{% endif %} See every class in the table above.</p></article>
         <article><span>MACRO F1</span><strong>{{ "%.2f"|format(metrics.macro_f1 * 100) }}%</strong><p>Accuracy is not the only view. Per-class precision, recall, and the confusion matrix expose where the model struggles.</p></article>
       </div>
-      <div class="limitation-panel reveal"><span class="panel-label">Limitations from the report</span><p>The selected subset contains synthetic hands on plain backgrounds. Real photographs with different lighting, backgrounds, camera angles, and finger detail may behave differently. The report does not claim real-world generalization.</p></div>
+      <div class="limitation-panel reveal"><span class="panel-label">Experimental model - reliability target not met</span><p>Scissors recognition remains unreliable. Softmax confidence is uncalibrated and can be high for incorrect predictions. The split isolates filename sequences and exact duplicates, but subject independence is unverified. Earlier test results were known; revised figures are not directly comparable to the old split. Performance on real hand photographs has not been measured.</p></div>
       <div class="figure-grid reveal">
         <figure class="figure-card figure-wide"><img src="{{ url_for('assets', filename='figures/training_validation_curves.png') }}" alt="Training and validation loss and accuracy curves" width="1200" height="600" loading="lazy"><figcaption>Training and validation curves</figcaption></figure>
         <figure class="figure-card"><img src="{{ url_for('assets', filename='figures/confusion_matrix.png') }}" alt="Confusion matrix for paper, rock, and scissors" width="600" height="500" loading="lazy"><figcaption>Final confusion matrix</figcaption></figure>

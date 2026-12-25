@@ -1,0 +1,15 @@
+# Local training and demo; Colab normally includes training packages.
+torch
+torchvision
+numpy
+Pillow
+scikit-learn
+matplotlib
+Flask
+# Notebook execution and report generation tools.
+nbformat
+nbclient
+ipykernel
+reportlab
+pypdf
+PyMuPDF

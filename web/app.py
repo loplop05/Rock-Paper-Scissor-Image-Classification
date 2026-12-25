@@ -1,16 +1,19 @@
 from __future__ import annotations
 
 import csv
+import json
+import sys
 from pathlib import Path
 
 import torch
 import torch.nn as nn
 from flask import Flask, jsonify, render_template, request, send_file, send_from_directory
 from PIL import Image, UnidentifiedImageError
-from torchvision import transforms
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools.rps_pipeline import build_model, PREPROCESS, digest
 PHASE3_DIR = ROOT / "Phase3"
 MODEL_PATH = PHASE3_DIR / "RPS_Final_Model.pt"
 REPORT_PATH = ROOT / "docs" / "RPS_Final_Report_Ammar.pdf"
@@ -22,33 +25,17 @@ MAX_UPLOAD_BYTES = 8 * 1024 * 1024
 SAMPLE_DIR = ROOT / "web" / "static" / "samples"
 
 
-def build_model(dropout_rate: float) -> nn.Sequential:
-    layers = [
-        nn.Conv2d(3, 16, kernel_size=3, padding=1),
-        nn.ReLU(),
-        nn.MaxPool2d(kernel_size=2),
-        nn.Conv2d(16, 32, kernel_size=3, padding=1),
-        nn.ReLU(),
-        nn.MaxPool2d(kernel_size=2),
-        nn.Flatten(),
-        nn.Linear(32 * 16 * 16, 32),
-        nn.ReLU(),
-    ]
-    if dropout_rate > 0:
-        layers.append(nn.Dropout(dropout_rate))
-    layers.append(nn.Linear(32, len(CLASS_NAMES)))
-    return nn.Sequential(*layers)
-
-
 def load_model() -> tuple[nn.Module, dict]:
-    checkpoint = torch.load(MODEL_PATH, map_location="cpu", weights_only=False)
-    model = build_model(float(checkpoint.get("dropout_rate", 0.0)))
+    checkpoint = torch.load(MODEL_PATH, map_location="cpu", weights_only=True)
+    assert checkpoint["classes"] == CLASS_NAMES
+    assert tuple(checkpoint["image_size"]) == IMAGE_SIZE
+    model = build_model(checkpoint["dropout_rate"], checkpoint["batch_norm"], checkpoint["extra_block"])
     model.load_state_dict(checkpoint["model_state_dict"])
     model.eval()
     return model, checkpoint
 
 
-def load_results() -> tuple[dict, list[dict], list[str]]:
+def load_results() -> tuple[dict, list[dict], list[str], list[dict]]:
     metrics = {}
     per_class = {}
     with (PHASE3_DIR / "Evaluation_Results.csv").open(encoding="utf-8") as file:
@@ -57,7 +44,7 @@ def load_results() -> tuple[dict, list[dict], list[str]]:
                 metrics[row["metric"]] = float(row["value"])
             elif row["class"] == "macro avg" and row["metric"] == "f1_score":
                 metrics["macro_f1"] = float(row["value"])
-            elif row["metric"] in {"precision", "recall"}:
+            elif row["class"] in CLASS_NAMES and row["metric"] in {"precision", "recall", "f1_score"}:
                 class_name = row["class"]
                 per_class.setdefault(class_name, {"class": class_name})[row["metric"]] = float(row["value"])
 
@@ -72,11 +59,15 @@ def load_results() -> tuple[dict, list[dict], list[str]]:
 
 
 MODEL, CHECKPOINT = load_model()
+LOCK = json.loads((PHASE3_DIR / "selection_lock.json").read_text())
+TEST_METRICS = json.loads((PHASE3_DIR / "test_metrics.json").read_text())
+assert digest(MODEL_PATH) == LOCK["checkpoint_sha256"] == TEST_METRICS["checkpoint_sha256"]
+assert CHECKPOINT["manifest_sha256"] == LOCK["manifest_sha256"] == TEST_METRICS["manifest_sha256"]
+BASELINE = json.loads((ROOT / "notebooks/results/selection.json").read_text())
+MISTAKES = [(CLASSES[i], CLASSES[j], value) for i, row in enumerate(TEST_METRICS["confusion_matrix"])
+            for j, value in enumerate(row) if i != j and value > 0]
+MISTAKES.sort(key=lambda item: item[2], reverse=True)
 METRICS, PER_CLASS, MATRIX_LABELS, MATRIX = load_results()
-PREPROCESS = transforms.Compose([
-    transforms.Resize(IMAGE_SIZE),
-    transforms.ToTensor(),
-])
 
 
 def load_sample_predictions() -> list[dict]:
@@ -114,6 +105,9 @@ def home():
         matrix=MATRIX,
         checkpoint=CHECKPOINT,
         sample_predictions=SAMPLE_PREDICTIONS,
+        baseline=BASELINE,
+        selection=LOCK,
+        mistakes=MISTAKES,
     )
 
 
@@ -132,7 +126,7 @@ def predict():
 
     try:
         image = Image.open(uploaded_file.stream).convert("RGB")
-    except UnidentifiedImageError:
+    except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
         return jsonify({"error": "The uploaded file is not a valid image."}), 400
 
     image_tensor = PREPROCESS(image).unsqueeze(0)

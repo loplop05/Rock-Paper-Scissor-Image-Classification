@@ -787,4 +787,8 @@ def run() -> None:
 
 
 if __name__ == "__main__":
-    run()
+    # Keep the historical generator above for reference; execute the revised audited workflow.
+    import sys
+    from improve_project import run as run_revised
+    sys.argv.append("--phase3-only")
+    run_revised()

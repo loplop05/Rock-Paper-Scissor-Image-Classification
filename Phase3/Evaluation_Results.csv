@@ -1,13 +1,25 @@
-metric,class,value
-test_loss,overall,0.5712732487254673
-test_accuracy,overall,0.7444444444444445
-correct_predictions,overall,67
-incorrect_predictions,overall,23
-precision,paper,0.6666666666666666
-recall,paper,0.5333333333333333
-precision,rock,0.7692307692307693
-recall,rock,1.0
-precision,scissors,0.7777777777777778
-recall,scissors,0.7
-f1_score,macro avg,0.7329999717490182
-f1_score,weighted avg,0.7329999717490183
+class,metric,value
+overall,test_accuracy,0.5555555555555556
+overall,test_loss,1.351407559712728
+overall,correct_predictions,50
+overall,incorrect_predictions,40
+paper,precision,0.45098039215686275
+paper,recall,0.7666666666666667
+paper,f1_score,0.5679012345679012
+paper,support,30.0
+rock,precision,0.6842105263157895
+rock,recall,0.8666666666666667
+rock,f1_score,0.7647058823529411
+rock,support,30.0
+scissors,precision,1.0
+scissors,recall,0.03333333333333333
+scissors,f1_score,0.06451612903225806
+scissors,support,30.0
+macro avg,precision,0.7117303061575507
+macro avg,recall,0.5555555555555556
+macro avg,f1_score,0.4657077486510334
+macro avg,support,90.0
+weighted avg,precision,0.7117303061575507
+weighted avg,recall,0.5555555555555556
+weighted avg,f1_score,0.4657077486510335
+weighted avg,support,90.0

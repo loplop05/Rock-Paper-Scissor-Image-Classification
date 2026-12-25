@@ -1,0 +1,22 @@
+{
+  "python": "3.11.8",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "execution": "Local CPU, not Google Colab",
+  "packages": {
+    "torch": "2.10.0",
+    "torchvision": "0.25.0",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.7",
+    "nbformat": "5.10.4",
+    "nbclient": "0.10.2",
+    "Flask": "3.0.3",
+    "reportlab": "5.1.0"
+  },
+  "seed": 42,
+  "cpu_threads": 2,
+  "deterministic_algorithms": true,
+  "experiment_plan": "2 baseline optimizers then 3 regularized candidates; max 30 epochs, patience 8 after at least 10 epochs; no experiments after final test.",
+  "acceptance": "Not met: validation Scissors recall=0; test Scissors recall=1/30. 85% target not achieved."
+}

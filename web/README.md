@@ -1,17 +1,5 @@
-# RPS Vision Lab
+# RPS Vision Lab demo
 
-Local showcase page for the Rock-Paper-Scissors CNN project.
+Run `python web/app.py` from the project root; visit http://127.0.0.1:5000.
 
-## Run
-
-From the project root:
-
-```powershell
-rtk proxy python web/app.py
-```
-
-Open <http://127.0.0.1:5000>.
-
-The dark showcase reads the verified PyTorch checkpoint and Phase 3 CSV results directly from the repository. It includes official dataset sample images, game rules, model details, an inference code sample, report links, animated scroll reveals, and a live upload demo.
-
-The upload demo applies the same resize and tensor preprocessing as the notebook, then returns the predicted class, confidence, and class probabilities. Sample-image attribution is documented in `static/samples/README.md`.
+The app shares build_model and PREPROCESS with tools/rps_pipeline.py, uses checkpoint class mapping/architecture metadata, and requires the model hash to match both selection_lock.json and test_metrics.json. Current results are read from CSV, not hardcoded. Precision/recall/F1 tables contain only the three actual classes. Predictions return uncalibrated softmax scores. The page explicitly reports Scissors failure and prior test exposure. This is an experimental academic demo with no verified real-photo reliability. Sample images are illustrative dataset inputs, not independent performance evidence. Upload limit is 8 MB.

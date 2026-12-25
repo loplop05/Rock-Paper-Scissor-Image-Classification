@@ -1,31 +1,20 @@
-# Project Requirements Checklist
+# Requirement status
 
-Source: `CV_0135326_Project_Requirements.pdf` from the Computer Vision course.
-
-| Requirement | Status | Evidence |
-| --- | --- | --- |
-| Track A image classification | Complete | Three-class PyTorch CNN |
-| At least 3 classes | Complete | Paper, rock, scissors |
-| At least 200 labelled images | Complete | 600 images used |
-| Train/validation/test split | Complete | 420 / 90 / 90 |
-| Dataset source and licence | Complete | `dataset/README.md`, `Results_Summary.md` |
-| Classical preprocessing | Complete | RGB conversion, resize to 64x64, tensor scaling to [0, 1] |
-| Dataset loading and visualization | Complete | Notebook and `figures/` |
-| CNN from scratch | Complete | `Model_Architecture.txt` |
-| Training loop, optimizer, learning rate | Complete | Notebook and `Training_History.csv` |
-| Baseline and justified improvement | Complete | Baseline vs augmentation + Dropout comparison |
-| Validation-based model selection | Complete | `validation_comparison.csv` |
-| Unseen test evaluation | Complete | `Evaluation_Results.csv` |
-| Accuracy | Complete | Test accuracy: 0.7444 |
-| Per-class precision and recall | Complete | `Evaluation_Results.csv` |
-| Confusion matrix | Complete | `Confusion_Matrix.csv` and figure |
-| Error analysis | Complete | `Error_Analysis.md` and incorrect examples figure |
-| New-image demo | Complete | Upload cell in final notebook |
-| End-to-end Google Colab notebook | Complete | `RPS_Phase3_Final_Colab.ipynb` |
-| Final model | Complete | `RPS_Final_Model.pt` |
-| 4-6 page report | Deferred | Explicitly outside this technical implementation task |
-| 3-5 minute demo recording | Deferred | Requires a separate recording step |
-
-## Framework note
-
-The original supporting-file example used `RPS_Final_Model.keras`, but the project was explicitly converted to PyTorch. The technically correct equivalent is `RPS_Final_Model.pt`.
+- [x] Track A; three classes; from-scratch PyTorch CNN, 64x64 RGB, seed 42.
+- [x] Phase 1 proposal preserved unchanged.
+- [x] 600 labelled source-folder images; exact balanced 420/90/90 manifest and official download links.
+- [x] Sequence grouping, exact decoded/file/resized duplicate checks and heuristic similarity review.
+- [x] Loading, training visualization, resizing, RGB conversion, normalization.
+- [x] Phase 2 SGD/Adam comparison, epoch histories, validation per-class metrics, loss curves, chance comparison, best checkpoint.
+- [x] Three fixed Phase 3 candidates, augmentation only in train, Dropout, BatchNorm, small extra block, Early Stopping.
+- [x] Same split across candidates; validation-only selection lock before final test.
+- [x] Final test accuracy, per-class precision/recall/F1, confusion matrix, all prediction rows and error analysis.
+- [x] Notebooks with successful local execution outputs, one-page progress PDF and five-page final PDF.
+- [x] Website loads matching checkpoint/metrics and reports poor Scissors reliability.
+- [ ] Reliability and 85% target: not achieved.
+- [ ] Completely untouched test: unavailable; prior results disclosed.
+- [ ] Subject/asset independence and real-photo generalization: not established.
+- [ ] Independent current creator licence-page reconfirmation: inaccessible during revision; historical attribution retained.
+- [ ] Colab runtime verification: notebooks executed locally only.
+- [ ] 3-5 minute recorded/live demo: script prepared, presentation not performed.
+- [ ] Moodle submission / Git publication: not performed.
