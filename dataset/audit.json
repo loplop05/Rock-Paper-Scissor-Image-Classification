@@ -1,56 +1,26 @@
 {
   "seed": 42,
+  "manifest_sha256": "8ccb9aa36dcc7a1b992db4aafdf56338a8960be6829ae8160258a501f28a3982",
   "counts": {
-    "train/paper": 140,
-    "validation/paper": 30,
     "test/paper": 30,
-    "train/rock": 140,
-    "validation/rock": 30,
     "test/rock": 30,
+    "test/scissors": 30,
+    "train/paper": 140,
+    "train/rock": 140,
     "train/scissors": 140,
-    "validation/scissors": 30,
-    "test/scissors": 30
+    "val/paper": 30,
+    "val/rock": 30,
+    "val/scissors": 30
   },
-  "groups": {
-    "train": [
-      "paper01",
-      "paper03",
-      "paper04",
-      "paper05",
-      "paper06",
-      "paper07",
-      "rock02",
-      "rock03",
-      "rock04",
-      "rock05ck01",
-      "rock06ck02",
-      "rock07-k03",
-      "scissors02",
-      "scissors03",
-      "scissors04"
-    ],
-    "validation": [
-      "paper02",
-      "rock01",
-      "scissors01"
-    ],
-    "test": [
-      "testpaper01",
-      "testpaper02",
-      "testpaper03",
-      "testpaper04",
-      "testrock01",
-      "testrock02",
-      "testrock03",
-      "testrock04",
-      "testscissors01",
-      "testscissors02",
-      "testscissors03",
-      "testscissors04"
-    ]
-  },
-  "manifest_sha256": "62d9f30221554e99e1af5283bb72a1193c3d9d65a7630f3ea500adab3c90760e",
-  "exact_file_and_pixel_duplicates": 0,
   "cross_split_sequence_overlap": 0,
-  "limitation": "Filename sequence isolation is not proof of subject isolation or absence of all visual near-duplicates. Synthetic hands may share assets. Labels inherit source folders; contact sheets allow manual review."
+  "exact_file_duplicates": 0,
+  "exact_rgb_duplicates": 0,
+  "old_test_filename_overlap": 0,
+  "old_test_identical_file_overlap": 0,
+  "label_review": {
+    "train_validation_images": 510,
+    "test_images_reviewed_after_final_evaluation": 90,
+    "obvious_mislabels_observed": 0
+  },
+  "limitation": "Filename groups and heuristic RGB distance are not proof of subject or CGI asset independence."
 }

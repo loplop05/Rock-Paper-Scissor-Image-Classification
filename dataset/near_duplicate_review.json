@@ -1,79 +1,43 @@
 {
-  "method": "Nearest 32x32 RGB mean absolute difference across splits; review aid, not proof of independence.",
-  "flag_threshold": 0.005,
-  "flagged_pairs": 0,
-  "nearest_pairs": [
+  "method": "Mean absolute RGB difference on 32 x 32 images. Conducted after final test results were frozen; not used for tuning.",
+  "threshold": 0.005,
+  "comparisons": [
     {
-      "query": "phase3_runtime_data/rps/paper/paper02-095.png",
-      "reference": "phase3_runtime_data/rps/paper/paper03-095.png",
-      "split": "validation",
-      "mean_absolute_rgb_difference_32": 0.017103249207139015
+      "splits": [
+        "train",
+        "val"
+      ],
+      "closest_pair": [
+        0.017103249207139015,
+        "train/paper/paper03-095.png",
+        "val/paper/paper02-095.png"
+      ],
+      "pairs_below_threshold": []
     },
     {
-      "query": "phase3_runtime_data/rps/paper/paper02-118.png",
-      "reference": "phase3_runtime_data/rps/paper/paper03-115.png",
-      "split": "validation",
-      "mean_absolute_rgb_difference_32": 0.02089460752904415
+      "splits": [
+        "train",
+        "test"
+      ],
+      "closest_pair": [
+        0.032142311334609985,
+        "train/rock/rock06ck02-078.png",
+        "test/scissors/testscissors03-20.png"
+      ],
+      "pairs_below_threshold": []
     },
     {
-      "query": "phase3_runtime_data/rps/paper/paper02-081.png",
-      "reference": "phase3_runtime_data/rps/paper/paper03-081.png",
-      "split": "validation",
-      "mean_absolute_rgb_difference_32": 0.02120225690305233
-    },
-    {
-      "query": "phase3_runtime_data/rps/paper/paper02-113.png",
-      "reference": "phase3_runtime_data/rps/paper/paper03-115.png",
-      "split": "validation",
-      "mean_absolute_rgb_difference_32": 0.0213924627751112
-    },
-    {
-      "query": "phase3_runtime_data/rps/paper/paper02-057.png",
-      "reference": "phase3_runtime_data/rps/paper/paper03-057.png",
-      "split": "validation",
-      "mean_absolute_rgb_difference_32": 0.025610193610191345
-    },
-    {
-      "query": "phase3_runtime_data/rps-test-set/rock/testrock03-28.png",
-      "reference": "phase3_runtime_data/rps/rock/rock06ck02-116.png",
-      "split": "test",
-      "mean_absolute_rgb_difference_32": 0.025751888751983643
-    },
-    {
-      "query": "phase3_runtime_data/rps/paper/paper02-110.png",
-      "reference": "phase3_runtime_data/rps/paper/paper03-115.png",
-      "split": "validation",
-      "mean_absolute_rgb_difference_32": 0.029157729819417
-    },
-    {
-      "query": "phase3_runtime_data/rps/paper/paper02-083.png",
-      "reference": "phase3_runtime_data/rps/paper/paper03-081.png",
-      "split": "validation",
-      "mean_absolute_rgb_difference_32": 0.02930963970720768
-    },
-    {
-      "query": "phase3_runtime_data/rps/paper/paper02-051.png",
-      "reference": "phase3_runtime_data/rps/paper/paper03-052.png",
-      "split": "validation",
-      "mean_absolute_rgb_difference_32": 0.02978835068643093
-    },
-    {
-      "query": "phase3_runtime_data/rps-test-set/scissors/testscissors03-21.png",
-      "reference": "phase3_runtime_data/rps/rock/rock06ck02-078.png",
-      "split": "test",
-      "mean_absolute_rgb_difference_32": 0.030969157814979553
-    },
-    {
-      "query": "phase3_runtime_data/rps/paper/paper02-060.png",
-      "reference": "phase3_runtime_data/rps/paper/paper03-057.png",
-      "split": "validation",
-      "mean_absolute_rgb_difference_32": 0.032744843512773514
-    },
-    {
-      "query": "phase3_runtime_data/rps-test-set/rock/testrock03-03.png",
-      "reference": "phase3_runtime_data/rps/rock/rock06ck02-116.png",
-      "split": "test",
-      "mean_absolute_rgb_difference_32": 0.03342396765947342
+      "splits": [
+        "val",
+        "test"
+      ],
+      "closest_pair": [
+        0.035791970789432526,
+        "val/scissors/scissors01-095.png",
+        "test/scissors/testscissors03-02.png"
+      ],
+      "pairs_below_threshold": []
     }
-  ]
+  ],
+  "limitation": "Heuristic only; filename sequence isolation does not establish CGI asset or subject independence."
 }
