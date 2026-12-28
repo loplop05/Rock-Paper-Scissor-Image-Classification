@@ -15,4 +15,4 @@ Phase 1's source, classes, counts and 64x64 RGB preprocessing are unchanged. The
 
 Phase 2 evaluates validation only. Phase 3 selects the best validation checkpoint, then evaluates only that model on the new test set. The final model's saved CPU-run metrics are 90% validation and 84.44% test, with 66.67% test Scissors recall. No tuning after test.
 
-A separate ZIP with the exact 600 split files is available to the student for uploading to a shared Google Drive folder, Kaggle or Roboflow as required by the instructor. That sharing-platform link is still pending student upload. The official archives and manifest are public and reproducible. Local image folders and checkpoints are not committed to Git.
+The shared dataset folder link is included in the private submission copies for instructor access. The official archives and manifest are public and reproducible. Local image folders and checkpoints are not committed to Git.
