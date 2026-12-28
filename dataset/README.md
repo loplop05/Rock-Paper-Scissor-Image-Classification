@@ -1,41 +1,18 @@
-# Approved dataset and split
+# Rock Paper Scissors - 600-image dataset
 
-Laurence Moroney (2019), CGI Rock Paper Scissors, via TensorFlow Datasets:
-https://www.tensorflow.org/datasets/catalog/rock_paper_scissors
+Source: [Laurence Moroney (2019)](https://laurencemoroney.com/datasets.html), [TensorFlow Datasets catalog](https://www.tensorflow.org/datasets/catalog/rock_paper_scissors), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Images are CGI RGB hands on white backgrounds.
 
-Official downloads (both returned HTTP 200 during this rebuild):
-- https://storage.googleapis.com/download.tensorflow.org/data/rps.zip
-- https://storage.googleapis.com/download.tensorflow.org/data/rps-test-set.zip
+Official archives: [training](https://storage.googleapis.com/download.tensorflow.org/data/rps.zip), [test](https://storage.googleapis.com/download.tensorflow.org/data/rps-test-set.zip).
+The notebook downloads these archives and the fixed [split manifest](split_manifest.csv) automatically (no manual uploads). Images remain unchanged.
 
-Phase 1 records CC BY 2.0: https://creativecommons.org/licenses/by/2.0/.
-Independent licence reconfirmation remains pending: the creator page
-https://laurencemoroney.com/datasets.html returned HTTP 509. The TensorFlow
-webpage footer licence is not the dataset licence.
+| Split | Paper | Rock | Scissors | Total |
+|---|---:|---:|---:|---:|
+| train | 140 | 140 | 140 | 420 |
+| val | 30 | 30 | 30 | 90 |
+| test | 30 | 30 | 30 | 90 |
 
-The unchanged split_manifest.csv selects exactly 600 images, balanced at
-140 train / 30 validation / 30 test per class. Notebook val corresponds to
-manifest validation. Training/validation come from the official training
-archive; test comes from the official test archive. Seed: 42. Filename
-collection groups remain isolated between splits. Labels: paper=0, rock=1,
-scissors=2. The standalone notebook embeds all selected filenames.
+Phase 1's source, classes, counts and 64x64 RGB preprocessing are unchanged. The existing training and validation filenames are retained. The new test selection uses seed 42 and excludes the previous 90 test filenames and identical bytes. It was fixed before evaluating the selected model. Prior results were not used to select the final model. The prior test selection remains available in Git history. Filename groups stay in one split; exact RGB duplicates and heuristic visual near-copies were checked after the final evaluation. Underlying CGI asset independence is not guaranteed.
 
-audit.json and near_duplicate_review.json preserve historical checks,
-not newly executed test-image checks. The old metadata paths begin with
-phase3_runtime_data/; their source directory is now preserved locally at
-dataset/raw/. Metadata files are unchanged. Previous near-duplicate
-checks are heuristic and do not prove subject/asset independence.
+Phase 2 evaluates validation only. Phase 3 selects the best validation checkpoint, then evaluates only that model on the new test set. The final model's saved CPU-run metrics are 90% validation and 84.44% test, with 66.67% test Scissors recall. No tuning after test.
 
-This rebuild freshly downloaded/extracted the archives, checked the 510
-training/validation file hashes against the approved manifest, checked
-their exact file/RGB-pixel uniqueness, reviewed nine representative
-training labels, and checked all split filenames, counts and sequence IDs.
-Test contents were extracted/copied only: no test image decoding, display,
-DataLoader, predictions or metrics. Historical test evaluation exists in
-the backup branch; the set cannot be called historically unseen.
-
-Local train/, val/, test/ and raw/ files are ignored by Git. The original
-source data and one final baseline checkpoint are preserved in raw/.
-The notebook automatically downloads the official archives and rebuilds
-exactly the same split on a fresh Colab session, without uploads or this
-repository's metadata files. Saved outputs were verified locally on CPU;
-Google Colab execution remains unverified.
+A separate ZIP with the exact 600 split files is available to the student for uploading to a shared Google Drive folder, Kaggle or Roboflow as required by the instructor. That sharing-platform link is still pending student upload. The official archives and manifest are public and reproducible. Local image folders and checkpoints are not committed to Git.
